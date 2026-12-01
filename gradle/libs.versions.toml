@@ -3,7 +3,7 @@
 # plugins
 shadow = "9.6.1"
 spotless = "8.12.0"
-fabricLoom = "1.19.6"
+fabricLoom = "1.19.7"
 legacyLoom = "1.16.1"
 
 # libs
