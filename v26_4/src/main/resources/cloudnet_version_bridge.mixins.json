@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "compatibilityLevel": "JAVA_25",
+  "package": "eu.cloudnetservice.modules.bridge.fabric.v26_4.mixin",
+  "plugin": "eu.cloudnetservice.modules.bridge.fabric.v26_4.forward.ForwardMixinPlugin",
+  "server": [
+    "PlayerListMixin",
+    "MinecraftServerMixin",
+    "forward.ClientIntentionPacketMixin",
+    "forward.ServerHandshakePacketListenerMixin",
+    "forward.ServerLoginPacketListenerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

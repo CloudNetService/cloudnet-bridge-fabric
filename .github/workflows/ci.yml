@@ -44,6 +44,7 @@ jobs:
           - 1.21.9
           - 1.21.11
           - 26.1
+          - 26.4
     outputs:
       version: ${{ steps.resolve_variables.outputs.version }}
     steps:

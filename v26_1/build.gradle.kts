@@ -21,7 +21,7 @@ plugins {
 }
 
 val minecraftVersion = "26.1"
-val supportedVersionRange = ">=$minecraftVersion <26.5"
+val supportedVersionRange = ">=$minecraftVersion <26.4"
 
 dependencies {
   shaded(projects.common)
