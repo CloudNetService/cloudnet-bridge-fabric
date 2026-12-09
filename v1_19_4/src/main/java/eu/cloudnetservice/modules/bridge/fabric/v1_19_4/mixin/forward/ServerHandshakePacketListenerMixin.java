@@ -70,7 +70,8 @@ public abstract class ServerHandshakePacketListenerMixin {
       target = "Lnet/minecraft/network/Connection;setListener(Lnet/minecraft/network/PacketListener;)V",
       shift = At.Shift.AFTER
     ),
-    method = "handleIntention"
+    method = "handleIntention",
+    cancellable = true
   )
   public void cloudnet_bridge$handleIntention(
     @NotNull ClientIntentionPacket packet,
@@ -88,6 +89,7 @@ public abstract class ServerHandshakePacketListenerMixin {
         .withStyle(ChatFormatting.RED);
       this.connection.send(new ClientboundLoginDisconnectPacket(disconnectReason));
       this.connection.disconnect(disconnectReason);
+      callbackInfo.cancel();
       return;
     }
 

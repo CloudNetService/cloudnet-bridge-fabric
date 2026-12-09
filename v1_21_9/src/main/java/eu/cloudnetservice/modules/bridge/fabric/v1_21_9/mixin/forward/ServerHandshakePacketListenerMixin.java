@@ -69,7 +69,8 @@ public abstract class ServerHandshakePacketListenerMixin {
       value = "INVOKE",
       target = "Lnet/minecraft/network/Connection;setupInboundProtocol(Lnet/minecraft/network/ProtocolInfo;Lnet/minecraft/network/PacketListener;)V"
     ),
-    method = "beginLogin"
+    method = "beginLogin",
+    cancellable = true
   )
   public void cloudnet_bridge$beginLogin(
     @NotNull ClientIntentionPacket packet,
@@ -88,6 +89,7 @@ public abstract class ServerHandshakePacketListenerMixin {
         .withStyle(ChatFormatting.RED);
       this.connection.send(new ClientboundLoginDisconnectPacket(disconnectReason));
       this.connection.disconnect(disconnectReason);
+      callbackInfo.cancel();
       return;
     }
 

@@ -71,7 +71,8 @@ public abstract class ServerHandshakePacketListenerMixin {
       target = "Lnet/minecraft/network/ClientConnection;setPacketListener(Lnet/minecraft/network/listener/PacketListener;)V",
       shift = At.Shift.AFTER
     ),
-    method = "onHandshake"
+    method = "onHandshake",
+    cancellable = true
   )
   public void cloudnet_bridge$onHandshake(@NotNull HandshakeC2SPacket packet, @NotNull CallbackInfo callbackInfo) {
     if (packet.getIntendedState() != NetworkState.LOGIN) {
@@ -85,6 +86,7 @@ public abstract class ServerHandshakePacketListenerMixin {
         .setStyle(new Style().setFormatting(Formatting.RED));
       this.connection.send(new LoginDisconnectS2CPacket(disconnectReason));
       this.connection.disconnect(disconnectReason);
+      callbackInfo.cancel();
       return;
     }
 
